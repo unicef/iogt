@@ -33,7 +33,7 @@ LOGGING = {
     },
 }
 
-SITE_VERSION = '4.0.28'
+SITE_VERSION = '4.0.29-rc.1'
 
 try:
     from .local import *
