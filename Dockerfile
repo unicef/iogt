@@ -1,4 +1,4 @@
-FROM python:3.11.8-bookworm AS builder
+FROM python:3.12-bookworm AS builder
 ENV PIP_NO_CACHE_DIR=1 \
     PYTHONUNBUFFERED=1
 RUN apt-get update --yes --quiet \
@@ -9,8 +9,8 @@ RUN apt-get update --yes --quiet \
     libpango1.0-0 \
     libpq-dev \
     libpq5 \
- && pip install --upgrade pip \
- && pip install pip-tools \
+ && pip install --default-timeout=300 --retries=10 --upgrade pip \
+ && pip install --default-timeout=300 --retries=10 pip-tools \
  && rm -rf /var/lib/apt/lists/* \
  && apt-get install -y git
 WORKDIR /opt
@@ -21,7 +21,7 @@ ARG requirements=requirements.txt
 COPY ${requirements} .
 RUN pip install -r $requirements
 
-FROM python:3.11.8-slim-bookworm AS base
+FROM python:3.12-slim-bookworm AS base
 EXPOSE 8000
 ENV PATH="/opt/venv/bin:$PATH" \
     PIP_NO_CACHE_DIR=1 \

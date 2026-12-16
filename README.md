@@ -5,9 +5,9 @@ Internet of Good Things ([IoGT][2]) is developed as a public good under a [BSD-2
 The development uses the Python programming language, building on the [Django][4] server-side web framework combined with the [Wagtail][5] content management system.
 
 IoGT 2.x requires:
-- Wagtail 3.0.3
-- Django 3.2
-- Python 3.9+
+- Wagtail 7.4
+- Django 5.2.20
+- Python 3.12+
 - PostgreSQL (14+), MySQL and SQLite (3.38+) as database backends
 
 ## Getting started
