@@ -52,7 +52,7 @@ FROM base AS prod
 ENV PORT=8000
 USER wagtail
 COPY --from=builder --chown=wagtail:wagtail /opt/venv /opt/venv
-RUN pip install "gunicorn==20.0.4"
+RUN pip install "gunicorn==23.0.0"
 COPY --chown=wagtail:wagtail . .
 RUN python manage.py collectstatic --noinput --clear
 RUN python manage.py compilemessages
