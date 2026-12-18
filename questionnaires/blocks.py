@@ -4,7 +4,7 @@ from django.utils.translation import gettext_lazy as _
 
 from wagtail import blocks
 from wagtail.fields import StreamField
-from wagtail.telepath import register
+from wagtail.admin.telepath import register
 
 from questionnaires.adapters import SkipLogicStreamBlockAdapter, SkipLogicBlockAdapter
 from questionnaires.widgets import SelectAndHiddenWidget

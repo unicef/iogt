@@ -4,7 +4,7 @@ from django import forms
 from wagtail.admin.staticfiles import versioned_static
 from wagtail.blocks.stream_block import StreamBlockAdapter
 from wagtail.blocks.struct_block import StructBlockAdapter
-from wagtail.widget_adapters import WidgetAdapter
+from wagtail.admin.telepath.widgets import WidgetAdapter
 
 
 class SkipLogicStreamBlockAdapter(StreamBlockAdapter):
