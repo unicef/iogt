@@ -3,6 +3,7 @@ from urllib.parse import unquote
 from django.conf import settings
 from django.conf.urls.i18n import is_language_prefix_patterns_used
 from django.core.cache import cache
+from django.http import Http404
 from django.http.response import HttpResponsePermanentRedirect
 from django.middleware.locale import LocaleMiddleware as DjangoLocaleMiddleware
 from django.utils import translation
@@ -115,6 +116,10 @@ class GlobalDataMiddleware:
                 })
             cache.set(f'{language_code}_translation_map', map)
 
-        response = self.get_response(request)
+        # Wagtail falls back to the default locale when a translation is missing.
+        # Don't serve that locale's content at an unconfigured language URL.
+        language = get_language_from_path(request.path_info)
+        if language and language != language_code and not Locale.objects.filter(language_code=language).exists():
+            raise Http404
 
-        return response
+        return self.get_response(request)
